@@ -68,7 +68,7 @@ class ExcelDataFormatter extends DataFormatter
     {
         $dbFields = [];
         if (is_array($this->customFields)) {
-            foreach ($this->customFields as $fieldName => $title) {
+            foreach ($this->customFields as $fieldName) {
                 if ($obj instanceof DataObject) {
                     if ($obj->hasField($fieldName) || method_exists($obj, "get{$fieldName}")) {
                         $dbFields[$fieldName] = $fieldName;
@@ -120,17 +120,7 @@ class ExcelDataFormatter extends DataFormatter
         $sheet = $excel->setActiveSheetIndex(0);
         if ($first) {
             $fields = $this->getFieldsForObj($first);
-            $allFields = [];
-            foreach ($fields as $field => $label) {
-                if (method_exists($first, $field)) {
-                    foreach ($first->$field() as $customField => $value) {
-                        $allFields[$customField] = '';
-                    }
-                } else {
-                    $allFields[$field] = $label;
-                }
-            }
-            $this->headerRow($sheet, $allFields, $first, 6);
+            $this->headerRow($sheet, $fields, $first, 6);
             foreach ($set as $item) {
                 $this->addRow($sheet, $item, $fields);
             }
