@@ -36,11 +36,11 @@ class CsvDataFormatter extends ExcelDataFormatter
     /**
      * @inheritdoc
      */
-    public function convertDataObjectSet(SS_List $set)
+    public function convertDataObjectSet(SS_List $set): string
     {
         $this->setHeader();
 
-        $excel = $this->getPhpExcelObject($set);
+        $excel = $this->createSpreadsheet($set);
 
         $fileData = $this->getFileData($excel, 'Csv');
 
